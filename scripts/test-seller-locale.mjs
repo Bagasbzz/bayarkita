@@ -17,16 +17,20 @@ assert.equal(sellerDiscount('customer', 10, 100_000), 0);
 
 const pricingSettings = defaultSettings();
 assert.equal(getSeatProduct('chatgpt-business-standard').amount, 73_000);
+assert.equal(getSeatProduct('chatgpt-business-premium').amount, 185_000);
+assert.equal(getSeatProduct('claude-team-standard').amount, 220_000);
+assert.equal(defaultServices().find((service) => service.slug === 'chatgpt').presets.find((preset) => preset.label === 'Plus').amount, 215_000);
+assert.equal(defaultServices().find((service) => service.slug === 'claude').presets.find((preset) => preset.label === 'Pro').amount, 275_000);
 assert.equal(defaultServices().find((service) => service.slug === 'claude').presets.find((preset) => preset.label === 'Max 5X').amount, 102);
 assert.equal(feeAfterPromo(pricingSettings, 25_000), 25_000);
 assert.equal(feeAfterPromo(pricingSettings, 25_001), 18_001);
 assert.equal(feeAfterPromo(pricingSettings, 36_000), 29_000);
 assert.equal(discountUsdForPlan('claude', 'Pro'), 4.79);
 assert.equal(discountUsdForPlan('claude', 'Max 5X'), 9.12);
-assert.equal(discountUsdForPlan('claude', 'Patungan Claude Pro (1/4)'), 4.79 / 4);
+assert.equal(discountUsdForPlan('claude', 'Patungan Claude Pro (1/4)'), 0);
 assert.equal(discountIdr('claude', 'Pro', pricingSettings), 89_094);
-assert.equal(discountIdr('claude', 'Patungan Claude Pro (1/4)', pricingSettings), 22_274);
-assert.ok(isPremiumPlan('claude', 'Patungan Claude Pro (1/4)', 5.55 * 18_600, pricingSettings));
+assert.equal(discountIdr('claude', 'Patungan Claude Pro (1/4)', pricingSettings), 0);
+assert.equal(isPremiumPlan('claude', 'Patungan Claude Pro (1/4)', 68_750, pricingSettings), false);
 
 assert.equal(normalizePhone('0812-3456-7890', 'id'), '6281234567890');
 assert.equal(normalizePhone('812 3456 7890', 'id'), '6281234567890');

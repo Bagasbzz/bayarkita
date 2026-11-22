@@ -29,6 +29,8 @@
     "db:pricing": "wrangler d1 execute bayarkita --remote --file=./migrations/013_pricing_fee_promo.sql",
     "db:catalog:local": "wrangler d1 execute bayarkita --local --file=./migrations/014_catalog_prices.sql",
     "db:catalog": "wrangler d1 execute bayarkita --remote --file=./migrations/014_catalog_prices.sql",
+    "db:repricing:local": "wrangler d1 execute bayarkita --local --file=./migrations/015_ai_repricing.sql",
+    "db:repricing": "wrangler d1 execute bayarkita --remote --file=./migrations/015_ai_repricing.sql",
     "deploy": "wrangler pages deploy public --project-name bayarkita",
     "test": "node scripts/test-qris.mjs && node scripts/test-articles.mjs && node scripts/test-brand.mjs && node scripts/test-seller-locale.mjs"
   },
